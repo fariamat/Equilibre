@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EQUILIBRE</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">💹 EQUILIBRE</div>
+    <div class="menu">
+      <a href="#" data-route="dashboard" class="active">Carteira</a>
+      <a href="#" data-route="perfil">Perfil</a>
+      <a href="#" data-route="tutorial">Tutorial</a>
+      <a href="#" data-route="contato">Contato</a>
+      <a href="#" id="authLink">Entrar</a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <section id="welcome" class="hero">
+      <h1>Bem-vindo ao EQUILIBRE</h1>
+      <p class="small">Controle entradas e saídas, visualize sua evolução e aprenda o básico para investir melhor. Tudo local, no seu computador.</p>
+    </section>
+
+    <section id="auth" class="grid hidden">
+      <div class="card">
+        <h3>Entrar</h3>
+        <form id="loginForm">
+          <label for="loginEmail">E-mail</label>
+          <input type="email" id="loginEmail" required />
+          <label for="loginPassword">Senha</label>
+          <input type="password" id="loginPassword" required />
+          <button class="primary" type="submit">Entrar</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Novo cadastro</h3>
+        <form id="registerForm">
+          <label for="regName">Nome</label>
+          <input type="text" id="regName" required />
+          <label for="regEmail">E-mail</label>
+          <input type="email" id="regEmail" required />
+          <label for="regPassword">Senha</label>
+          <input type="password" id="regPassword" required />
+          <button class="primary" type="submit">Criar conta</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="grid">
+        <div class="card">
+          <h3>Saldo & Evolução</h3>
+          <div class="row">
+            <div>
+              <div class="small">Saldo atual</div>
+              <div id="saldoAtual" style="font-size: 1.6rem; font-weight: 800;">R$ 0,00</div>
+            </div>
+            <div>
+              <div class="small">Entradas</div>
+              <div id="totalIn" style="font-size:1.2rem;">R$ 0,00</div>
+            </div>
+            <div>
+              <div class="small">Saídas</div>
+              <div id="totalOut" style="font-size:1.2rem;">R$ 0,00</div>
+            </div>
+          </div>
+          <canvas id="chart" width="1000" height="280"></canvas>
+          <div class="small note">Gráfico simples renderizado localmente (sem internet) usando HTML5 Canvas.</div>
+        </div>
+        <div class="card">
+          <h3>Nova transação</h3>
+          <form id="txForm">
+            <div class="row">
+              <div>
+                <label for="txType">Tipo</label>
+                <select id="txType">
+                  <option value="in">Entrada</option>
+                  <option value="out">Saída</option>
+                </select>
+              </div>
+              <div>
+                <label for="txAmount">Valor (R$)</label>
+                <input type="number" step="0.01" id="txAmount" required />
+              </div>
+              <div>
+                <label for="txDate">Data</label>
+                <input type="date" id="txDate" />
+              </div>
+            </div>
+            <label for="txNote">Descrição (opcional)</label>
+            <input type="text" id="txNote" placeholder="Ex.: Aporte, aluguel, supermercado..." />
+            <button class="primary" type="submit">Adicionar</button>
+          </form>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Transações</h3>
+        <table class="table" id="txTable">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Tipo</th>
+              <th>Valor</th>
+              <th>Descrição</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="perfil" class="hidden">
+      <div class="card">
+        <h3>Seu perfil</h3>
+        <div class="row">
+          <div style="flex:0">
+            <img id="avatarImg" class="avatar" src="/uploads/default-avatar.png" alt="avatar">
+          </div>
+          <div>
+            <div class="row">
+              <div>
+                <label for="profileName">Nome</label>
+                <input type="text" id="profileName" />
+              </div>
+              <div>
+                <label for="profileEmail">E-mail (não editável)</label>
+                <input type="email" id="profileEmail" disabled />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="profileAvatar">Foto (png/jpg/gif)</label>
+                <input type="file" id="profileAvatar" accept=".png,.jpg,.jpeg,.gif" />
+              </div>
+              <div style="display:flex; align-items:flex-end;">
+                <button class="primary" id="saveProfileBtn">Salvar alterações</button>
+              </div>
+            </div>
+            <div class="note">Por requisito, e-mail nunca pode ser alterado.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section id="tutorial">
+  <div class="card">
+    <h2>EQUILIBRE — Guia rápido</h2>
+    <p class="small">
+      O <strong>EQUILIBRE</strong> é um app local, simples, para organizar <em>receitas</em> e <em>despesas</em>, visualizar um gráfico de pizza por categorias e tomar decisões básicas com mais confiança. 
+      Este conteúdo é educativo e <strong>não é recomendação de investimento</strong>.
+    </p>
+  </div>
+
+  <div class="grid">
+    <!-- COMO COMEÇAR -->
+    <div class="card">
+      <h3>1) Como começar</h3>
+      <ol>
+        <li><strong>Defina um objetivo</strong>: reserva de emergência, viagem, quitar dívidas, etc.</li>
+        <li><strong>Monte sua reserva</strong>: 3–6 meses de gastos em produtos de <em>alta liquidez</em> e baixo risco (ex.: Tesouro Selic, CDB diário).</li>
+        <li><strong>Registre os movimentos</strong>: use <em>+ Receita</em> e <em>+ Despesa</em> no EQUILIBRE sempre que ocorrer.</li>
+        <li><strong>Classifique</strong>: mantenha categorias claras (Moradia, Alimentação, Transporte…).</li>
+        <li><strong>Revise mensalmente</strong>: veja o gráfico, identifique excessos e ajuste hábitos.</li>
+      </ol>
+    </div>
+
+    <!-- CONCEITOS-CHAVE -->
+    <div class="card">
+      <h3>2) Conceitos-chave</h3>
+      <ul>
+        <li><strong>Renda Fixa</strong>: previsibilidade maior (CDB, Tesouro). Pode ter carência e imposto.</li>
+        <li><strong>Renda Variável</strong>: oscila mais (Ações, FIIs, ETFs). Foco no longo prazo.</li>
+        <li><strong>Diversificação</strong>: distribua entre classes, prazos e emissores.</li>
+        <li><strong>Liquidez</strong>: facilidade de resgatar. Importante para a reserva.</li>
+        <li><strong>Volatilidade</strong>: variação do preço no tempo; é normal em renda variável.</li>
+      </ul>
+    </div>
+
+    <!-- BOAS PRÁTICAS -->
+    <div class="card">
+      <h3>3) Boas práticas</h3>
+      <ul>
+        <li><strong>Aportes consistentes</strong>: pequenos e regulares &gt; tentar “acertar o topo/fundo”.</li>
+        <li><strong>Custos importam</strong>: taxas e impostos corroem retorno ao longo dos anos.</li>
+        <li><strong>Plano por etapa</strong>: 1) reserva; 2) quitar dívidas caras; 3) diversificar.</li>
+        <li><strong>Perfil de risco</strong>: invista só o que tolera oscilar no curto prazo.</li>
+      </ul>
+    </div>
+
+    <!-- IMPOSTOS E TAXAS -->
+    <div class="card">
+      <h3>4) Impostos &amp; taxas (visão geral)</h3>
+      <ul>
+        <li><strong>IR na renda fixa</strong>: costuma seguir tabela regressiva (quanto mais tempo, menor alíquota).</li>
+        <li><strong>Fundos</strong>: atenção à <em>taxa de administração</em> e, se houver, <em>performance</em>.</li>
+        <li><strong>Corretagem e custódia</strong>: compare antes de investir, busque custos baixos.</li>
+      </ul>
+      <p class="small">Regras mudam com o tempo; sempre confirme as condições do produto e da instituição.</p>
+    </div>
+
+    <!-- EXEMPLO DE ROTEIRO -->
+    <div class="card">
+      <h3>5) Roteiro de exemplo</h3>
+      <p><strong>Meta:</strong> ter R$ 6.000 de reserva e reduzir gastos com “Lazer”.</p>
+      <ol>
+        <li>Cadastre sua renda (salário) em <em>+ Receita</em>.</li>
+        <li>Registre despesas fixas (Moradia, Transporte…) e variáveis (Lazer, Alimentação fora).</li>
+        <li>Veja o <strong>gráfico</strong> do mês: identifique % por categoria.</li>
+        <li>Crie uma categoria “Reserva” e simule guardar R$ 500/mês.</li>
+        <li>Revise após 3 meses: ajustou Lazer? A reserva cresceu?</li>
+      </ol>
+    </div>
+
+    <!-- ERROS COMUNS -->
+    <div class="card">
+      <h3>6) Erros comuns</h3>
+      <ul>
+        <li><strong>Não registrar</strong> pequenas despesas: elas somam muito.</li>
+        <li><strong>Concentrar</strong> tudo em um ativo só.</li>
+        <li><strong>Ignorar</strong> taxa e imposto.</li>
+        <li><strong>Vender no pânico</strong>: volatilidade faz parte; foque no plano.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FERRAMENTAS NO APP -->
+  <div class="card">
+    <h3>Usando o EQUILIBRE no dia a dia</h3>
+    <ul>
+      <li><strong>Transações</strong>: pesquise por texto em tempo real (atalho <kbd>Ctrl</kbd>+<kbd>F</kbd>).</li>
+      <li><strong>+ Receita / + Despesa</strong>: registre na hora (atalho <kbd>Ctrl</kbd>+<kbd>N</kbd>).</li>
+      <li><strong>Categorias</strong>: mantenha nomes simples; ao excluir, reatribua para outra.</li>
+      <li><strong>Perfil</strong>: atualize nome/e-mail, altere senha quando necessário.</li>
+      <li><strong>Sair</strong>: encerra a sessão e volta à tela inicial.</li>
+    </ul>
+  </div>
+
+  <!-- GLOSSÁRIO ESSENCIAL -->
+  <div class="card">
+    <h3>Glossário essencial</h3>
+    <ul class="small">
+      <li><strong>Liquidez</strong>: quão rápido você transforma em dinheiro.</li>
+      <li><strong>Volatilidade</strong>: oscilação do preço no tempo.</li>
+      <li><strong>CDI</strong>: taxa de referência comum na renda fixa privada (base para CDB, por exemplo).</li>
+      <li><strong>IPCA</strong>: inflação oficial; títulos “IPCA+” protegem poder de compra.</li>
+      <li><strong>Taxa de administração</strong>: custo anual cobrado por fundos.</li>
+      <li><strong>Diversificação</strong>: distribuir o risco em diferentes cestas.</li>
+    </ul>
+  </div>
+
+  <!-- AVISO -->
+  <div class="card">
+    <p class="small">
+      <strong>Aviso:</strong> o EQUILIBRE é uma ferramenta de organização financeira pessoal. 
+      Decisões de investimento devem considerar seu perfil de risco, prazo e objetivos.
+    </p>
+    <p class="small">Contato: <a href="mailto:contato@equilibre.local">contato@equilibre.local</a></p>
+  </div>
+</section>
+
+
+    <section id="contato" class="hidden">
+      <div class="card">
+        <h3>Contato</h3>
+        <p>Fale com a equipe InvestSimples:</p>
+        <p class="small">
+          E-mail: agentequefez@gmail.com<br/>
+          WhatsApp: (31) 607070-7070<br/>
+          Endereço: Rua Creamous, 45 - Belo Horizonte - MG
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="container small">© <span id="year"></span> EQUILIBRE — rodando 100% local no seu Linux.</div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

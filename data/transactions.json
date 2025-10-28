@@ -1,0 +1,34 @@
+[
+  {
+    "id": "-EK6d_k4YzEIkQbar3FIo",
+    "user_id": "VyxWZDcW2O0SAc3iVhXBz",
+    "type": "in",
+    "amount": 3000,
+    "date": "2025-10-06",
+    "note": "Salario"
+  },
+  {
+    "id": "nI9VCOy9mG--qMUkkXhtN",
+    "user_id": "VyxWZDcW2O0SAc3iVhXBz",
+    "type": "out",
+    "amount": 300,
+    "date": "2025-10-06",
+    "note": "job"
+  },
+  {
+    "id": "Olz-FDzo-PdXFcFr0GBej",
+    "user_id": "VyxWZDcW2O0SAc3iVhXBz",
+    "type": "out",
+    "amount": 250,
+    "date": "2025-10-06",
+    "note": "conta de luz "
+  },
+  {
+    "id": "bJFZFYH_yW7Q2BLmQgS8Y",
+    "user_id": "VyxWZDcW2O0SAc3iVhXBz",
+    "type": "in",
+    "amount": 1543,
+    "date": "2025-10-07",
+    "note": "aluguel"
+  }
+]
